@@ -132,6 +132,10 @@ test('without WebGL the 3D view falls back to a readable list', async ({ page })
   await page.goto('/lab/?s=moon');
   await page.getByTestId('tab-world').click();
   await expect(page.locator('.nogl li').first()).toBeVisible();
+  // the landing page drops the globe instead of leaving an empty box
+  await page.goto('/');
+  await expect(page.getByTestId('hero-internet')).toBeVisible();
+  await expect(page.locator('.herocanvas')).toHaveCount(0);
 });
 
 test('1080×1920 animation export downloads a video', async ({ page }) => {
